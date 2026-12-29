@@ -956,7 +956,6 @@
         </div>
         <div class="live-badge"><span class="live-dot"></span>AO VIVO</div>
         <div id="fillerBubbleLayer"></div>
-        <button id="switchCam" style="display:none">Trocar câmera</button>
       </div>
 
       <div id="session-prep" class="session-prep">
@@ -1193,7 +1192,6 @@
     const dominantEl = document.getElementById("dominant");
     const emotionsEl = document.getElementById("emotions");
     const estimatedEl = document.getElementById("estimated");
-    const switchBtn = document.getElementById("switchCam");
     const ctx = overlay.getContext("2d");
 
     // --- Coluna de status ao vivo ---
@@ -3166,7 +3164,6 @@ if (listening) subScores.forEach((s) => { if (WHEN_LISTENING.includes(s.key)) s.
         statusEl.textContent = "Solicitando acesso à câmera...";
         await startCamera(currentFacingMode);
         statusEl.textContent = "";
-        switchBtn.style.display = "inline-block";
         document.getElementById("loadingOverlay").classList.add("hidden");
         document.getElementById("container").classList.add("is-live");
         cameraStartTime = Date.now();
@@ -3199,11 +3196,6 @@ if (listening) subScores.forEach((s) => { if (WHEN_LISTENING.includes(s.key)) s.
       document.getElementById("retryStartBtn").addEventListener("click", () => window.location.reload());
       document.getElementById("skipStartBtn").addEventListener("click", () => { window.location.href = "sessoes.html"; });
     }
-
-    switchBtn.addEventListener("click", async () => {
-      currentFacingMode = currentFacingMode === "user" ? "environment" : "user";
-      await startCamera(currentFacingMode);
-    });
 
     // --- Login: exige sessão do Supabase antes de ligar câmera/modelos ---
     const SUPABASE_URL = "https://tpjdogzhwandxwpwafzz.supabase.co";
